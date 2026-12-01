@@ -1,0 +1,31 @@
+# Keep the role-specific delivery; preserve other outputs locally.
+/DefaultBuild/*
+!/DefaultBuild/RL78_F24_ISP_Boot_loader_UART_app_update.bin
+/tmp/
+/test_bins/
+*.mtud
+QualityReport*.txt
+/boot_app.bin
+/boot_app.hex
+*.rcpe
+# Local engineering records and previous-source archives.
+/AGENTS.md
+/SELF_CHECK.md
+/HANDOFF.md
+/CODEX_HANDOFF.md
+/MANUAL_CLEANUP.md
+/docs/internal/
+/github_push.bat
+/trash/
+*.obj
+*.p
+*.rel
+*.abs
+*.map
+*.log
+*.bak
+*.liblog
+
+# Vendor manuals remain available from Renesas; no build dependency.
+/src/smc_gen/r_bsp/doc/en/r01an5522ej0162-rl78-bsp.pdf
+/src/smc_gen/r_bsp/doc/ja/r01an5522jj0162-rl78-bsp.pdf

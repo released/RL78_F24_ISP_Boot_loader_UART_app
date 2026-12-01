@@ -1,0 +1,4 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+/DefaultBuild/RL78_F24_ISP_Boot_loader_UART_app_update.bin -text
+/docs/PROJECT_GUIDE.pdf -text
