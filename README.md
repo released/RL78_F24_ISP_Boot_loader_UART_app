@@ -128,11 +128,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## UART0 local console
 
@@ -140,3 +138,8 @@ The App build does not read or rewrite a Boot checkout.
 - `z` or `Z` requests a normal MCU reset after the current reply completes; I2C includes final NACK/STOP.
 - Foreground RX/TX traces show16-bit sequence, command, length and complete validated payload. `LOG_DROP` counts discarded text records.
 - G16 services text from existing packet buffers for at most200ms before accepting another framed request; other MCUs use bounded snapshot queues.
+
+## Standalone verification
+
+- After programming, leave debug mode and disconnect E2 Lite for standalone checks.
+- Update completion requires END/EOT, App startup and matching all 256 installed metadata bytes. If END/EOT is unknown, retain the report and read status without automatically erasing or rewriting.
