@@ -143,3 +143,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 
 - After programming, leave debug mode and disconnect E2 Lite for standalone checks.
 - Update completion requires END/EOT, App startup and matching all 256 installed metadata bytes. If END/EOT is unknown, retain the report and read status without automatically erasing or rewriting.
+
+## Role and startup flow
+
+- Role: App.
+- [F24 / UART Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-uart).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.

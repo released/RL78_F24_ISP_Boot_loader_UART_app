@@ -142,3 +142,10 @@ App HEX／合併工程映像不是 Tool 使用的更新 BIN。
 
 - 燒錄後離開 debug mode，移除 E2 Lite，再進行 standalone 檢查。
 - 更新完成須確認 END／EOT、App startup 與全部 256 installed metadata bytes 一致。END／EOT 結果未知時保留 report 並讀取狀態，不自動擦除或重寫。
+
+## 角色與啟動流程
+
+- 角色：App。
+- [F24／UART Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-uart)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。
